@@ -66,7 +66,8 @@
 ## 📸 Скриншоты
 
 <img width="825" height="696" alt="image" src="https://github.com/user-attachments/assets/b908faee-d91b-4a36-b2ad-4152626426f2" />
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/49b73d93-6e42-4d17-a7f6-0579895281ce" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/c6093549-7e2c-48e1-8bf8-52572c2e72dd" />
+
 
 
 ---
