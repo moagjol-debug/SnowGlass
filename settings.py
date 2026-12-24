@@ -41,6 +41,7 @@ DEFAULTS = {
     "autohide_fullscreen": True,
     "hotkeys_enabled": True,
     "mac_mode": False,
+    "popups": True,
 }
 
 
@@ -106,6 +107,7 @@ def _paths(v, d):
 
 SCHEMA = {
     "mac_mode": _bool,
+    "popups": _bool,
     "snow_enabled": _bool,
     "effect": _choice("snow", "rain", "sakura", "leaves", "fireflies"),
     "effect_mouse": _bool,

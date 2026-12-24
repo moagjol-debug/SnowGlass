@@ -10,6 +10,12 @@ if defined PY goto run
 echo Installing Python, please wait...
 winget install -e --id Python.Python.3.12 --scope user --accept-package-agreements --accept-source-agreements
 if exist "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" set PY="%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+if defined PY goto run
+echo Downloading Python...
+powershell -NoProfile -Command "[Net.ServicePointManager]::SecurityProtocol='Tls12'; Invoke-WebRequest 'https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe' -OutFile $env:TEMP\python-setup.exe"
+if errorlevel 1 goto fail
+"%TEMP%\python-setup.exe" /quiet InstallAllUsers=0 PrependPath=1
+if exist "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" set PY="%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
 if not defined PY goto fail
 :run
 set "VENV=%LOCALAPPDATA%\Programs\SnowGlass\.venv"

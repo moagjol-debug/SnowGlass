@@ -41,7 +41,7 @@ except ImportError as _exc:  # pragma: no cover
 
 import ui
 import winutils
-from updater import Updater
+from notify import Notifications
 from audio import Ducker
 from hotkeys import HotkeyManager, MOD_ALT, MOD_CONTROL
 from macmode import MacMode
@@ -93,8 +93,7 @@ class AppController(QObject):
         self.ducker.start()
         self.snow.apply()
         self.mac = MacMode()
-        self.updater = Updater(self.quit)
-        QTimer.singleShot(5000, self.updater.check)
+        self.notes = Notifications(lambda: self.settings.get("popups"))
         if self.settings.get("mac_mode"):
             self.mac.start()
         self.mini.anchor()
@@ -146,12 +145,17 @@ class AppController(QObject):
                 self.menu.addMenu(self.menu_sleep)
             else:
                 self.menu.addAction(a)
+        pop = self.menu.addAction("Анимированные уведомления")
+        pop.setCheckable(True)
+        pop.setChecked(self.settings.get("popups"))
+        pop.toggled.connect(lambda v: self.settings.set("popups", v))
+        self.menu.insertAction(self.act_quit, pop)
+        test = self.menu.addAction("Проверить уведомление")
+        self.menu.insertAction(self.act_quit, test)
+        test.triggered.connect(lambda: self.notes.test())
         news = self.menu.addAction("Новости проекта (Telegram)")
         self.menu.insertAction(self.act_quit, news)
         news.triggered.connect(lambda: __import__("webbrowser").open("https://t.me/SnowGlassNEW"))
-        act = self.menu.addAction("Проверить обновления")
-        self.menu.insertAction(self.act_quit, act)
-        act.triggered.connect(lambda: self.updater.check(True))
         self.tray.setContextMenu(self.menu)
         self.tray.activated.connect(self._on_tray_activated)
         self._retranslate_tray()
